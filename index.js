@@ -20,6 +20,7 @@ async function demostrarSistemaModular() {
   gestor.crearTarea("Practicar módulos", "Crear sistema modular", "media");
   gestor.crearTarea("Hacer ejercicio", "30 minutos de cardio", "baja");
   gestor.crearTarea("Revisar código", "Code review del proyecto", "alta");
+  // gestor.crearTarea("Refactorizar funcion", "Code review del proyecto", "importante"); // falla validación
 
   await gestor.guardar();
 

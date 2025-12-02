@@ -1,9 +1,11 @@
+const validador = require("../utils/validador");
+
 class Tarea {
   constructor(id, titulo, descripcion = "", prioridad = "media") {
     this.id = id;
-    this.titulo = titulo;
-    this.descripcion = descripcion;
-    this.prioridad = prioridad;
+    this.titulo = validador.esString(titulo);
+    this.descripcion = validador.esString(descripcion);
+    this.prioridad = validador.esValidaPrioridad(prioridad);
     this.completada = false;
     this.fechaCreacion = new Date();
     this.fechaCompletada = null;

@@ -66,6 +66,7 @@ class GestorTareas {
   async completarTarea(id) {
     const tarea = this.tareas.get(id);
     if (!tarea) {
+      this.logger.log(`Tarea con ID ${id} no encontrada`, "error");
       throw new Error(`Tarea con ID ${id} no encontrada`);
     }
 
@@ -114,8 +115,6 @@ class GestorTareas {
       acc[tarea.prioridad] = (acc[tarea.prioridad] || 0) + 1;
       return acc;
     }, {});
-
-    this.logger.obtenerHistorial();
 
     return {
       total,
