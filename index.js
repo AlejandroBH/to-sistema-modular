@@ -34,6 +34,10 @@ async function demostrarSistemaModular() {
     await gestor.completarTarea(tareas[1].id);
   }
 
+  // Eliminar algunas tareas
+  console.log("\n✅ ELIMINANDO TAREAS:");
+  await gestor.eliminarTarea(tareas[1].id);
+
   console.log("\n📋 TAREAS PENDIENTES:");
   const pendientes = gestor.obtenerTodasTareas({ completada: false });
   pendientes.forEach((tarea) => {
@@ -48,6 +52,9 @@ async function demostrarSistemaModular() {
 
   console.log("\n📊 ESTADÍSTICAS FINALES:");
   console.log(gestor.obtenerEstadisticas());
+
+  console.log("📊 REGISTRO DE OPERACIONES LOGGING: ");
+  console.log(gestor.obtenerHistorial());
 
   console.log("\n🎯 Sistema modular completado exitosamente!");
 }

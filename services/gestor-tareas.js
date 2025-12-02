@@ -1,9 +1,11 @@
 const Tarea = require("../models/tarea");
+const crearLogger = require("../lib/logger");
 const Almacenamiento = require("../lib/almacenamiento");
 
 class GestorTareas {
   constructor() {
     this.almacenamiento = new Almacenamiento("tareas.json");
+    this.logger = crearLogger({ nivel: "info", persistir: true });
     this.tareas = new Map();
   }
 
@@ -38,7 +40,8 @@ class GestorTareas {
     const id = Date.now().toString();
     const tarea = new Tarea(id, titulo, descripcion, prioridad);
     this.tareas.set(id, tarea);
-    console.log(`✅ Tarea creada: "${titulo}"`);
+    this.logger.log(`✅ Tarea creada: "${titulo}"`, "info");
+
     return tarea;
   }
 
@@ -68,31 +71,36 @@ class GestorTareas {
 
     tarea.completar();
     await this.guardar();
-    console.log(`✅ Tarea completada: "${tarea.titulo}"`);
+    this.logger.log(`✅ Tarea completada: "${tarea.titulo}"`, "info");
+
     return tarea;
   }
 
   async actualizarTarea(id, datos) {
     const tarea = this.tareas.get(id);
     if (!tarea) {
+      this.logger.log(`Tarea con ID ${id} no encontrada`, "error");
       throw new Error(`Tarea con ID ${id} no encontrada`);
     }
 
     tarea.actualizar(datos);
     await this.guardar();
-    console.log(`📝 Tarea actualizada: "${tarea.titulo}"`);
+    this.logger.log(`📝 Tarea actualizada: "${tarea.titulo}"`, "info");
+
     return tarea;
   }
 
   async eliminarTarea(id) {
     const tarea = this.tareas.get(id);
     if (!tarea) {
+      this.logger.log(`Tarea con ID ${id} no encontrada`, "error");
       throw new Error(`Tarea con ID ${id} no encontrada`);
     }
 
     this.tareas.delete(id);
     await this.guardar();
-    console.log(`🗑️ Tarea eliminada: "${tarea.titulo}"`);
+    this.logger.log(`🗑️ Tarea eliminada: "${tarea.titulo}"`, "info");
+
     return tarea;
   }
 
@@ -107,12 +115,18 @@ class GestorTareas {
       return acc;
     }, {});
 
+    this.logger.obtenerHistorial();
+
     return {
       total,
       completadas,
       pendientes,
       porPrioridad,
     };
+  }
+
+  obtenerHistorial() {
+    return [...this.logger.obtenerHistorial()];
   }
 }
 
